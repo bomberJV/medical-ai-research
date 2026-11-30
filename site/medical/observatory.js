@@ -4,6 +4,7 @@ const $ = selector => document.querySelector(selector);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const format = (value, digits = 5) => value == null ? 'Undefined' : value.toFixed(digits);
 const percent = (value, digits = 2) => value == null ? 'Undefined' : `${(value * 100).toFixed(digits)}%`;
+const recordNumber = index => String(index + 1).padStart(3, '0');
 const label = value => value === 1 ? 'Malignant' : 'Benign';
 const interval = (values, digits = 5) => values.map(value => format(value, digits)).join(' to ');
 let results, comparison, selectedRow;
@@ -22,10 +23,11 @@ function renderCohort() {
   const grid = $('#cohort-grid');
   grid.setAttribute('role', 'toolbar');
   grid.innerHTML = comparison.rows.map((record, index) => {
-    const description = `Test record ${index + 1} of ${comparison.cohortSize}, source row ${record.row}, recorded ${label(record.truth)}, raw ${record.rawCorrect ? 'correct' : 'incorrect'}, calibrated ${record.calibratedCorrect ? 'correct' : 'incorrect'}`;
+    const number = recordNumber(index);
+    const description = `Test record ${number} of ${comparison.cohortSize}, source row ${record.row}, recorded ${label(record.truth)}, raw ${record.rawCorrect ? 'correct' : 'incorrect'}, calibrated ${record.calibratedCorrect ? 'correct' : 'incorrect'}`;
     const marks = ['raw', 'calibrated'].map(model => record[model + 'Correct']
       ? '<span>✓</span>' : '<span class="incorrect">×</span>').join('');
-    return `<button id="record-${String(index + 1).padStart(3, '0')}" class="cohort-tile" ${buttonAttributes(record)} aria-label="${escape(description)}"><span class="tile-number" aria-hidden="true">${String(index + 1).padStart(3, '0')}</span><span class="tile-outcomes" aria-hidden="true">${marks}</span></button>`;
+    return `<button id="record-${number}" class="cohort-tile" ${buttonAttributes(record)} aria-label="${escape(description)}"><span class="tile-number" aria-hidden="true">${number}</span><span class="tile-outcomes" aria-hidden="true">${marks}</span></button>`;
   }).join('');
   $('#record-table').innerHTML = comparison.rows.map(record => `
     <tr data-row="${record.row}">
@@ -52,6 +54,7 @@ function placeInGrid(inspector, recordIndex) {
 
 function inspectRecord(button, index) {
   const record = comparison.rows[index];
+  const number = recordNumber(index);
   const oldRow = selectedRow;
   selectedRow = record.row;
   for (const control of document.querySelectorAll(`button[data-record="${oldRow}"], button[data-record="${selectedRow}"]`)) {
@@ -63,8 +66,8 @@ function inspectRecord(button, index) {
   const readout = document.createElement('section');
   readout.id = 'record-inspector';
   readout.dataset.recordRow = record.row;
-  readout.setAttribute('aria-label', `Prediction details for source row ${record.row}`);
-  readout.innerHTML = `<div class="inspector-heading"><strong>Test record ${index + 1} of ${comparison.cohortSize}</strong><span>Source row ${record.row} · Recorded <b>${label(record.truth).toLowerCase()}</b></span></div>` +
+  readout.setAttribute('aria-label', `Prediction details for test record ${number}, source row ${record.row}`);
+  readout.innerHTML = `<div class="inspector-heading"><strong>Test record ${number} of ${comparison.cohortSize}</strong><span>Source row ${record.row} · Recorded <b>${label(record.truth).toLowerCase()}</b></span></div>` +
     ['raw', 'calibrated'].map(model => `
       <div class="inspector-estimate ${model}"><span>${model === 'raw' ? 'Raw' : 'Calibrated'} malignancy probability</span>
       <strong>${percent(record[model])}</strong>${outcome(record, model)}
@@ -86,7 +89,7 @@ function inspectRecord(button, index) {
 
   button.focus({preventScroll: true});
   readout.scrollIntoView({block: 'nearest', inline: 'nearest'});
-  $('#selection-status').textContent = `Source row ${record.row}. Recorded ${label(record.truth).toLowerCase()}. Raw malignancy probability ${percent(record.raw)}, ${record.rawCorrect ? 'correct' : 'incorrect'}. Calibrated ${percent(record.calibrated)}, ${record.calibratedCorrect ? 'correct' : 'incorrect'}.`;
+  $('#selection-status').textContent = `Test record ${number}. Source row ${record.row}. Recorded ${label(record.truth).toLowerCase()}. Raw malignancy probability ${percent(record.raw)}, ${record.rawCorrect ? 'correct' : 'incorrect'}. Calibrated ${percent(record.calibrated)}, ${record.calibratedCorrect ? 'correct' : 'incorrect'}.`;
 }
 
 function renderComparison() {

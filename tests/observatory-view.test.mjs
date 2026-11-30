@@ -47,7 +47,10 @@ test('static no-JavaScript table preserves every frozen test row and both probab
 test('the featured case and dataset source can be inspected without JavaScript', () => {
   const feature = page.match(/id="record-detail"([\s\S]*?)<\/section>/)[1];
   const record = results.calibration.records.find(row => row.row === 215);
-  assert.match(feature, /<strong>215<\/strong>/);
+  const number = String(results.calibration.records.indexOf(record) + 1).padStart(3, '0');
+  assert.ok(feature.includes(`>TEST RECORD</span><strong>${number}</strong>`));
+  assert.ok(feature.includes(`<small>Source row ${record.row} (counting from zero)</small>`));
+  assert.ok(page.includes(`href="#record-${number}">Jump to test record ${number}</a>`));
   assert.match(feature, /Malignant \(1\)/);
   for (const probability of [record.raw, record.calibrated]) {
     assert.ok(feature.includes((probability * 100).toFixed(2)));
@@ -145,9 +148,11 @@ test('selecting a tile reveals its probabilities in the same grid and Down follo
   handlers.click({target: buttons[index]});
   assert.equal(placement.index, Math.floor(index / columns) * columns + columns - 1);
   assert.equal(scrolled, placement.readout);
+  assert.match(placement.readout.innerHTML, /Test record 081 of 114/);
+  assert.match(placement.readout.innerHTML, /Source row 215/);
   assert.match(placement.readout.innerHTML, /45\.71%/);
   assert.match(placement.readout.innerHTML, /52\.08%/);
-  assert.match(element('#selection-status').textContent, /215/);
+  assert.match(element('#selection-status').textContent, /Test record 081\. Source row 215\./);
 
   let prevented = false;
   handlers.keydown({target: buttons[index], key: 'ArrowDown', preventDefault() { prevented = true; }});

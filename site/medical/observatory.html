@@ -31,7 +31,7 @@
     <section id="one-record" class="investigation" aria-labelledby="record-heading">
       <div class="section-heading"><div><p class="eyebrow">01 / ONE HELD-OUT PREDICTION</p><h2 id="record-heading">The sample that crossed 50%.</h2></div><p>The dataset labels this sample malignant. The model assigns that label when its probability estimate reaches 50%. This was the only record to cross the cutoff.</p></div>
       <div id="record-detail" class="record-detail" data-featured-row="215">
-        <div class="record-identity"><span class="eyebrow">SOURCE ROW</span><strong>215</strong><span>Recorded label <b>Malignant (1)</b></span><small>Test record 81 of 114 · source rows start at zero</small></div>
+        <div class="record-identity"><span class="eyebrow">TEST RECORD</span><strong>081</strong><span>Recorded label <b>Malignant (1)</b></span><small>Source row 215 (counting from zero)</small></div>
         <div class="prediction raw"><span class="model-label">RAW LOGISTIC</span><strong>45.71<span>%</span></strong><p>Estimated probability of malignancy</p><div class="outcome incorrect">× Benign · incorrect</div><small>Squared error 0.294725</small></div>
         <div class="prediction calibrated"><span class="model-label">SIGMOID CALIBRATED</span><strong>52.08<span>%</span></strong><p>Estimated probability of malignancy</p><div class="outcome">✓ Malignant · correct</div><small>Squared error 0.229624</small></div>
       </div>
@@ -42,7 +42,7 @@
       <div class="section-heading"><div><p class="eyebrow">02 / TEST COHORT</p><h2 id="cohort-heading">All 114 predictions.</h2></div><p>The test set contains 42 malignant samples and 72 benign samples. Each tile shows how the two predictions compare with the recorded label.</p></div>
       <div class="cohort-panel">
         <div class="cohort-key"><span>Each tile shows the raw prediction on the left and the calibrated prediction on the right.</span><span>✓ Correct <b class="error-key">× Incorrect</b></span></div>
-        <p id="cohort-help" class="cohort-help">Tap a numbered tile to see both probabilities. <a href="#record-081">Jump to 081</a>. <span id="keyboard-help" hidden>Use the arrow keys to browse.</span></p>
+        <p id="cohort-help" class="cohort-help">Tap a numbered tile to see both probabilities. <a href="#record-081">Jump to test record 081</a>. <span id="keyboard-help" hidden>Use the arrow keys to browse.</span></p>
         <div id="cohort-grid" class="cohort-grid" aria-label="All held-out records" aria-describedby="cohort-help">
 <details class="native-record" id="record-001" name="calibration-record">
     <summary class="cohort-tile" aria-label="Test record 001, source row 147">
